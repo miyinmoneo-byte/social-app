@@ -1,8 +1,16 @@
+import { BrowserRouter ,Routes, Route} from "react-router";
+import Home from "./Pages/Home";
+import Navbar from "./Component/Navbar";
 function App() {
 
   return (
     <>
-    <h1>Hello React</h1>
+    <BrowserRouter>
+    <Navbar />
+    <Routes>
+      <Route path="/" element={<Home/>} />
+    </Routes>
+    </BrowserRouter>
     </>
   )
 }
