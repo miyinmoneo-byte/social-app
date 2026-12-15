@@ -7,7 +7,7 @@ function Navbar() {
         <Link to="/" className="text-lg font-bold text-gray-800 dark:text-black">Social App</Link>
 
         <div   className="flex items-center gap-2">
-            <Link to="/" classNane="text-gray-700 px-3 py-2 text-sm font-medium hover:text-pink-900" >Home</Link>
+            <Link to="/" className="text-gray-700 px-3 py-2 text-sm font-medium hover:text-pink-900" >Home</Link>
            
             <Link to="/login" className="text-gray-700 px-3 py-2 text-sm font-medium hover:text-pink-900">Login</Link>
           
