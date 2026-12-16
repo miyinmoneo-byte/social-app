@@ -4,6 +4,7 @@ import Navbar from "./Component/Navbar";
 import { PostProvider } from "./context/PostContext";
 import Login from "./Pages/Login";
 import { AuthProvider } from "./context/AuthContext";
+import DetailPost from "./Pages/DetailPost";
 function App() {
 
   return (
@@ -15,6 +16,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home/>} />
       <Route path="/login" element={<Login/>} />
+      <Route path="/posts/:id" element= {< DetailPost/>} />
     </Routes>
     </BrowserRouter>
  </PostProvider>

@@ -15,11 +15,13 @@ function Home(){
                 post.map((posts)=>{  
                                  return  <PostCard 
                                  key={posts.id}
+                                 id={posts.id}
                     title={posts.title}
                      description={posts.body}
                      imgUrl={posts.imageUrl}
                      author={posts.author.name}
-                     likeCount={posts.likesCount}/>
+                     likeCount={posts.likesCount}
+                     showDetailLink={true}/>
                 }   )
             }
         </div>
