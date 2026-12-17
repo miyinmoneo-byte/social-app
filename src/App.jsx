@@ -8,6 +8,7 @@ import DetailPost from "./Pages/DetailPost";
 import SavePost from "./Pages/savePost";
 import CreatePost from "./Pages/CreatePost";
 import EditPost from "./Pages/EditPost";
+import ProtectRouter from "./Component/ProtectRouter";
 function App() {
 
   return (
@@ -20,9 +21,18 @@ function App() {
       <Route path="/" element={<Home/>} />
       <Route path="/login" element={<Login/>} />
     <Route path="/posts/:id" element= {< DetailPost/>} />
-   <Route path="/save" element={<SavePost/>}  />
-   <Route path="/create" element={<CreatePost/>}/>
-   <Route path="/edit-posts/:id" element={<EditPost/>}   />
+   <Route path="/save" element={
+      <ProtectRouter>
+    <SavePost/>
+    </ProtectRouter>}  />
+   <Route path="/create" element={
+     <ProtectRouter>
+    <CreatePost/>
+    </ProtectRouter>}/>
+   <Route path="/edit-posts/:id" element={
+    <ProtectRouter>
+    <EditPost/>
+   </ProtectRouter>}   />
     </Routes>
     </BrowserRouter>
  </PostProvider>
