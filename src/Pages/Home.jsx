@@ -21,7 +21,8 @@ function Home(){
                      imgUrl={posts.imageUrl}
                      author={posts.author.name}
                      likeCount={posts.likesCount}
-                     showDetailLink={true}/>
+                     showDetailLink={true}
+                     initialisSave={posts.isSaved}/>
                 }   )
             }
         </div>

@@ -8,7 +8,7 @@ const PostContext =createContext(null);
 
     async function loadPosts(){
         try{
-            const res =await fetch("https://api.codewiththura.com/api/posts");
+            const res =await fetch("https://api.codewiththura.com/api/posts",);
             const data =await res.json();
             setpost(data);
         }catch(err){
@@ -22,16 +22,40 @@ const PostContext =createContext(null);
      loadPosts();
   },[]);
 
-const value={post,loading};
+
+   async function toggleSave(id){
+            try{
+            const res =await fetch(
+                `https://api.codewiththura.com/api/posts/${id}/save` ,{
+               method:"POST",
+             headers:{"Content-Type":"application/json",}
+
+            });
+            const savePost =await res.json();
+setpost((prev)=>prev.map((post)=>post.id===id?savePost:post))
+
+        }catch(err){
+            console.log(err);
+        }finally{
+            setLoading(false);
+        }
+    }
+
+ 
+
+const value={post,loading,toggleSave};
 
     return (
+
         <>
         <PostContext.Provider value={value} >
             {children}
         </PostContext.Provider>
         </>
-    )
-}
+    )}
+
  export function usePost(){
-    return useContext(PostContext)
+    return useContext(PostContext);
+
+
 }

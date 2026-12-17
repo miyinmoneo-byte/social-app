@@ -1,8 +1,19 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { usePost } from "../context/PostContext";
 
-function PostCard({id,title,description,imgUrl,author,likeCount,showDetailLink}){
-
+function PostCard({id,title,description,imgUrl,
+  author,likeCount,showDetailLink,initialisSave}){
+  const[isSave,setisSave] =useState(initialisSave);
     const navigate = useNavigate();
+   const {toggleSave}  = usePost();
+
+   async  function haldSave(){
+setisSave(!isSave);
+await toggleSave(id);
+    }
+
+
     return (
     <>
 
@@ -31,8 +42,13 @@ function PostCard({id,title,description,imgUrl,author,likeCount,showDetailLink})
 
   <div className="flex justify-between items-center pt-2 text-sm">
     <button className="py-1.5 font-medium text-center hover:cursor-pointer">Like</button>
-    <button className="py-1.5 font-medium text-center hover:cursor-pointer" onClick={()=> navigate(`/posts/${id}`)}>Comment</button>
-    <button className="py-1.5 font-medium text-center hover:cursor-pointer">Share</button>
+    <button 
+     onClick={()=> navigate(`/posts/${id}`)} 
+     className="py-1.5 font-medium text-center hover:cursor-pointer" >
+      Comment</button>
+    <button onClick={haldSave}
+     className="py-1.5 font-medium text-center hover:cursor-pointer"> 
+   {isSave?"Saved":"Save"}   </button>
 </div>
 
     </div>

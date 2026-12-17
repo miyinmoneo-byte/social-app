@@ -14,7 +14,7 @@ function DetailPost(){
          try{
                 setLoading(true);
       const res =await fetch(
-        `https://api.codewiththura.com/api/posts/${id} `,
+        `https://api.codewiththura.com/api/posts/${id}`,
     );
      const data =await res.json();
      setpost(data);
@@ -55,6 +55,7 @@ return(
          imgUrl={post.imageUrl}
          likeCount={post.likesCount}
          showDetailLink={false}
+         initialisSave={post.isSaved}
           />
           <CommentSeection  postId={post.id} />
  </div>

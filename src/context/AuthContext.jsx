@@ -24,7 +24,6 @@ import { createContext, useContext } from "react";
     throw new  Error(data.message|| "Invail email or password"
     );}
   const {token,user} =data;
-  console.log(token,user)
   setuser(user);
   settoken(token);
   return user;
