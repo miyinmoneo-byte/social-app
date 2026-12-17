@@ -4,8 +4,15 @@ import { createContext, useContext } from "react";
  const AuthContext=createContext(null)
 
  export function AuthProvider({children}){
- const[user,setuser] = useState(null);
-const[token,settoken] =useState(null);
+ const[user,setuser] = useState(()=>{
+ const saveUser= localStorage.getItem("user");
+ return saveUser?JSON.parse(saveUser):null;
+ });
+
+const[token,settoken] =useState(()=>{
+ const token= localStorage.getItem("token");
+ return token?token:null;
+ });
 
 const isAuthenticated=Boolean(user);
 
@@ -28,6 +35,10 @@ const isAuthenticated=Boolean(user);
   const {token,user} =data;
   setuser(user);
   settoken(token);
+
+
+  localStorage.setItem("user",JSON.stringify(user));
+  localStorage.setItem("token",token)
   return user;
 
 }
