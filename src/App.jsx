@@ -7,6 +7,7 @@ import { AuthProvider } from "./context/AuthContext";
 import DetailPost from "./Pages/DetailPost";
 import SavePost from "./Pages/savePost";
 import CreatePost from "./Pages/CreatePost";
+import EditPost from "./Pages/EditPost";
 function App() {
 
   return (
@@ -21,6 +22,7 @@ function App() {
     <Route path="/posts/:id" element= {< DetailPost/>} />
    <Route path="/save" element={<SavePost/>}  />
    <Route path="/create" element={<CreatePost/>}/>
+   <Route path="/edit-posts/:id" element={<EditPost/>}   />
     </Routes>
     </BrowserRouter>
  </PostProvider>
