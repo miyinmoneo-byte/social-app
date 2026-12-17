@@ -6,6 +6,7 @@ import Login from "./Pages/Login";
 import { AuthProvider } from "./context/AuthContext";
 import DetailPost from "./Pages/DetailPost";
 import SavePost from "./Pages/savePost";
+import CreatePost from "./Pages/CreatePost";
 function App() {
 
   return (
@@ -19,6 +20,7 @@ function App() {
       <Route path="/login" element={<Login/>} />
     <Route path="/posts/:id" element= {< DetailPost/>} />
    <Route path="/save" element={<SavePost/>}  />
+   <Route path="/create" element={<CreatePost/>}/>
     </Routes>
     </BrowserRouter>
  </PostProvider>

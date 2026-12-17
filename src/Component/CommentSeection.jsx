@@ -35,7 +35,7 @@ function CommentSeection ({postId}) {
     try{
 const res =await fetch(`https://api.codewiththura.com/api/posts/${postId}/comments` ,
 {            method:"POST",
-        headers:{
+            headers:{
             "Content-Type":"application/json",
         },
         body:JSON.stringify({body:commentBody}),

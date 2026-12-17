@@ -43,7 +43,7 @@ setpost((prev)=>prev.map((post)=>post.id===id?savePost:post))
 
  
 
-const value={post,loading,toggleSave};
+const value={post,loading,toggleSave, loadPosts};
 
     return (
 
