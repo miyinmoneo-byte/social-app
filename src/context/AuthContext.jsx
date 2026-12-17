@@ -36,15 +36,35 @@ const isAuthenticated=Boolean(user);
   setuser(user);
   settoken(token);
 
-
   localStorage.setItem("user",JSON.stringify(user));
   localStorage.setItem("token",token)
   return user;
 
 }
 
+async  function logout (){
+   try  {const response= await fetch("https://api.codewiththura.com/api/auth/logout",{
+        method:"POST",
+       
+    });
 
-   const value={user,login,token,isAuthenticated,Authenticated:Boolean(user)};
+
+  const result=  await response.json();
+  console.log(result);}catch(err){
+    console.error(err)
+  }finally{
+      setuser(null);
+  settoken(null);
+
+  localStorage.removeItem("user");
+  localStorage.removeItem("token")
+
+
+  }
+}
+
+
+   const value={user,login,token,isAuthenticated,Authenticated:Boolean(user),logout};
     return (
         <>
         <AuthContext.Provider value={value}>

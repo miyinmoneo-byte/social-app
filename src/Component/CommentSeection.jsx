@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+
 
 function CommentSeection ({postId}) {
   const[comments,setcomments]=  useState();
   const[Loading,setLoading] = useState(false);
   const [commentBody,setcommentBody]= useState("");
-
+  const {isAuthenticated}    =useAuth();
     useEffect(()=>{
 
 
@@ -55,7 +57,8 @@ console.error(err)
     return ( <>
     <div>
        <h2 className="text-lg  font-bold text-gray-900 mb-4">Comment</h2>
-       <form className="space-y-3 mb-6 border-b border-gray-100 pb-6" onSubmit={handleAddComments}>
+
+{isAuthenticated && (       <form className="space-y-3 mb-6 border-b border-gray-100 pb-6" onSubmit={handleAddComments}>
         <textarea rows={3} 
         value={commentBody}
         onChange={(e)=>{setcommentBody(e.target.value)}}
@@ -65,6 +68,8 @@ console.error(err)
               </textarea>
         <button className="bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-700" type="sumit">Sumit Comment </button>
        </form>
+)}
+
        {
         comments &&comments.map((comment)=>(
            

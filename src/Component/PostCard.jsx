@@ -45,18 +45,28 @@ className="text-blue-600 hover:cursor-pointer hover:underline">
 
         <h2 className="text-md font-bold">{title} </h2>
 
-   <div>
+    <button className="py-1.5 font-medium text-center hover:cursor-pointer">Like</button>
+    <button 
+     onClick={()=> navigate(`/posts/${id}`)} 
+     className="py-1.5 font-medium text-center hover:cursor-pointer" >
+      Comment</button>
+    <button onClick={haldSave}
+     className="py-1.5 font-medium text-center hover:cursor-pointer"> 
+   {isSave?"Saved":"Save"}   </button>
+<div>
  <img src={imgUrl} className="w-full h-120 object-cover" alt="Img"/>
   </div>
    
     <div className="text-sm my-4 text-gray-900 mb-3">{description} </div>
+
  <div className="text-sm flex justify-between items-center py-2">
     <span className="text-sm">{likeCount}  likes</span> 
 
     {showDetailLink  &&   (  <Link to={`/posts/${id}`} className="text-sm"> View Detail </Link>)}
   </div>
 
-  <div className="flex justify-between items-center pt-2 text-sm">
+
+{isAuthenticated  && (  <div className="flex justify-between items-center pt-2 text-sm">
     <button className="py-1.5 font-medium text-center hover:cursor-pointer">Like</button>
     <button 
      onClick={()=> navigate(`/posts/${id}`)} 
@@ -66,6 +76,8 @@ className="text-blue-600 hover:cursor-pointer hover:underline">
      className="py-1.5 font-medium text-center hover:cursor-pointer"> 
    {isSave?"Saved":"Save"}   </button>
 </div>
+)}
+
 
     </div>
     </>
