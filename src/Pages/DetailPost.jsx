@@ -50,7 +50,7 @@ return(
         <PostCard 
          id={post.id}
          title={post.title}
-         author={post.author.name}
+         author={post.author}
          description={post.body}
          imgUrl={post.imageUrl}
          likeCount={post.likesCount}

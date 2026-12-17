@@ -19,7 +19,7 @@ function Home(){
                     title={posts.title}
                      description={posts.body}
                      imgUrl={posts.imageUrl}
-                     author={posts.author.name}
+                     author={posts.author}
                      likeCount={posts.likesCount}
                      showDetailLink={true}
                      initialisSave={posts.isSaved}/>

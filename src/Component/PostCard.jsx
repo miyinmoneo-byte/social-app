@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { usePost } from "../context/PostContext";
+import { useAuth } from "../context/AuthContext";
 
 function PostCard({id,title,description,imgUrl,
   author,likeCount,showDetailLink,initialisSave}){
+const {isAuthenticated,user}     =useAuth();
   const[isSave,setisSave] =useState(initialisSave);
+
     const navigate = useNavigate();
    const {toggleSave}  = usePost();
 
@@ -19,12 +22,15 @@ await toggleSave(id);
 
    <div className="bg-white border border-grey-300 rounded-lg p-5 mb-5">
   <div className="flex justify-between items-center mb-2">
-          <div className="text-xs text-gray-500">Post by{author}</div>
-          <div className="flex gap-2 text-xs">
-          <button className="text-blue-600 hover:cursor-pointer hover:underline">Edit</button>
-          <button className="text-red-600 hover:cursor-pointer hover:underline">Delete</button>
+<div className="text-xs text-gray-500">Post by{author.name}</div>
 
-   </div>
+{
+isAuthenticated && user.id===author.id &&(<div className="flex gap-2 text-xs">
+<button className="text-blue-600 hover:cursor-pointer hover:underline">Edit</button>
+<button className="text-red-600 hover:cursor-pointer hover:underline">Delete</button>
+</div>)
+}
+
   </div>
 
         <h2 className="text-md font-bold">{title} </h2>

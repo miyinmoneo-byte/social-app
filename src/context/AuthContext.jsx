@@ -4,9 +4,11 @@ import { createContext, useContext } from "react";
  const AuthContext=createContext(null)
 
  export function AuthProvider({children}){
+ const[user,setuser] = useState(null);
+const[token,settoken] =useState(null);
 
-  const[user,setuser] = useState(null);
- const[token,settoken] =useState(null);
+const isAuthenticated=Boolean(user);
+
 
  async function login(email,password){
 
@@ -31,7 +33,7 @@ import { createContext, useContext } from "react";
 }
 
 
-   const value={user,login,token,Authenticated:Boolean(user)};
+   const value={user,login,token,isAuthenticated,Authenticated:Boolean(user)};
     return (
         <>
         <AuthContext.Provider value={value}>
