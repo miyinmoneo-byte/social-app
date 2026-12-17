@@ -9,13 +9,20 @@ const {isAuthenticated,user}     =useAuth();
   const[isSave,setisSave] =useState(initialisSave);
 
     const navigate = useNavigate();
-   const {toggleSave}  = usePost();
+   const {toggleSave,DeletPost,loadPosts}  = usePost();
 
    async  function haldSave(){
 setisSave(!isSave);
 await toggleSave(id);
     }
 
+ async   function  handleDelate(){
+   await DeletPost(id);
+    await loadPosts();
+    if(!showDetailLink){
+      navigate("/");
+    }
+   }
 
     return (
     <>
@@ -29,7 +36,8 @@ isAuthenticated && user.id===author.id &&(<div className="flex gap-2 text-xs">
 <button onClick={()=>navigate(`/edit-posts/${id}`)}
 className="text-blue-600 hover:cursor-pointer hover:underline">
   Edit</button>
-<button className="text-red-600 hover:cursor-pointer hover:underline">Delete</button>
+<button onClick={handleDelate} className="text-red-600 hover:cursor-pointer hover:underline">
+  Delete</button>
 </div>)
 }
 

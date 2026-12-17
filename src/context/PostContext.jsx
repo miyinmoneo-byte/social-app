@@ -41,9 +41,24 @@ setpost((prev)=>prev.map((post)=>post.id===id?savePost:post))
         }
     }
 
- 
+   async function DeletPost(id){
 
-const value={post,loading,toggleSave, loadPosts};
+     try{
+const res =await fetch(`https://api.codewiththura.com/api/posts/${id}` ,
+             { method:"DELETE", },
+
+);
+  const result=     await res.json();
+console.log(result)
+}catch(err)
+
+   {console.log(err)}
+}
+
+
+
+
+const value={post,loading,toggleSave, loadPosts,DeletPost};
 
     return (
 
